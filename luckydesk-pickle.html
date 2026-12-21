@@ -1,0 +1,1904 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>럭키데스크 사주책상</title>
+  <meta name="description" content="직장인을 위한 오늘의 운세. 만세력 기반 일진 해석, 행운의 색·문구류, 부적 긁기와 문구류 블록 맞추기.">
+  <meta name="theme-color" content="#8a4b2a">
+  <meta property="og:title" content="럭키데스크 사주책상">
+  <meta property="og:description" content="출근길 1분, 오늘의 운세 점수와 행운의 문구류를 확인해 보세요.">
+  <meta property="og:type" content="website">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="사주책상">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --wood-1: #b98a5e;
+  --wood-2: #a87850;
+  --wood-3: #c79b6e;
+  --paper: #fbf6ec;
+  --paper-2: #f4ead7;
+  --line: #e4d4b8;
+  --ink: #3b2a1d;
+  --ink-soft: #6d5643;
+  --seal: #b8372b;
+  --seal-dark: #8f281f;
+  --gold: #e9c25a;
+  --good: #3f8a5c;
+  --bad: #c0563f;
+  --shadow: 0 2px 0 rgba(90, 55, 25, .12), 0 8px 22px rgba(70, 40, 15, .18);
+  --radius: 18px;
+  --tab-h: 68px;
+  --serif: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', serif;
+  --sans: 'Gowun Dodum', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--wood-2);
+  background-image:
+    repeating-linear-gradient(92deg, rgba(255,255,255,.035) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(60,30,10,.05) 0 1px, transparent 1px 23px),
+    linear-gradient(180deg, var(--wood-3), var(--wood-1) 40%, var(--wood-2));
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; }
+h1, h2 { font-family: var(--serif); line-height: 1.35; margin: 0 0 .5em; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; display: flex; align-items: center; gap: .45em; }
+h2::before {
+  content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--seal);
+  transform: rotate(45deg); flex: none;
+}
+.center h2 { justify-content: center; }
+
+.desk { max-width: 480px; margin: 0 auto; padding: 0 16px calc(var(--tab-h) + 24px + env(safe-area-inset-bottom)); }
+
+/* 상단 */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top)) 2px 12px;
+  color: #fff8ec;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.seal {
+  width: 40px; height: 40px; border-radius: 9px; display: grid; place-items: center;
+  background: var(--seal); color: #fff3e0; font-family: var(--serif); font-size: 22px; font-weight: 700;
+  box-shadow: inset 0 0 0 2px rgba(255,240,220,.55), 0 2px 6px rgba(0,0,0,.2);
+  transform: rotate(-4deg);
+}
+.brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; line-height: 1.1; }
+.brand-sub { font-size: .8rem; opacity: .85; letter-spacing: .2em; }
+.topbar-date { font-size: .9rem; text-align: right; opacity: .95; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+
+/* 종이 카드 */
+.paper {
+  background: var(--paper);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.6), transparent 40%);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.muted { color: var(--ink-soft); }
+.small { font-size: .9rem; }
+.eyebrow { color: var(--seal); font-weight: 700; margin: 0 0 4px; letter-spacing: .05em; }
+.center { text-align: center; }
+
+/* 버튼 */
+.btn {
+  appearance: none; border: 1.5px solid var(--ink-soft); background: var(--paper);
+  border-radius: 999px; padding: 11px 20px; min-height: 46px; cursor: pointer;
+  font-weight: 700; box-shadow: 0 2px 0 rgba(60,35,15,.15);
+  transition: transform .08s ease;
+}
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn.primary { background: var(--seal); border-color: var(--seal-dark); color: #fff8ef; }
+.btn.big { width: 100%; padding: 14px; font-size: 1.05rem; }
+.btn.ghost { background: transparent; border-color: rgba(255,248,236,.7); color: #fff8ec; box-shadow: none; }
+.btn:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.actions { display: flex; justify-content: center; gap: 10px; margin: 6px 0 14px; }
+.actions.row .btn { flex: 1; }
+
+/* 입력 폼 */
+.form { display: grid; gap: 14px; margin-top: 18px; }
+.field { display: grid; gap: 6px; font-weight: 700; }
+.field small { font-weight: 400; color: var(--ink-soft); }
+.field input {
+  width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: #fffdf8; font-size: 1.05rem; min-height: 50px;
+}
+.check { display: flex; align-items: center; gap: 8px; }
+.check input { width: 20px; height: 20px; accent-color: var(--seal); }
+.hint { font-size: .9rem; color: var(--ink-soft); margin: 0; }
+
+/* 오늘/내일 */
+.day-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 12px;
+  background: rgba(59,42,29,.55); border-radius: 16px;
+}
+.day-switch button {
+  appearance: none; border: 0; border-radius: 12px; padding: 8px 6px; min-height: 52px; cursor: pointer;
+  background: transparent; color: #f3e4cc; display: grid; justify-items: center; line-height: 1.3;
+}
+.day-switch button small { font-size: .8rem; opacity: .85; }
+.day-switch button b { font-family: var(--serif); font-size: 1.05rem; }
+.day-switch button[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 2px 0 rgba(60,35,15,.15); }
+.day-switch button[aria-selected="true"] b { color: var(--seal); }
+
+/* 점수 */
+.score-card { text-align: center; padding-top: 22px; overflow: hidden; }
+.score-card::after {
+  content: ''; position: absolute; right: -18px; top: -18px; width: 86px; height: 86px;
+  border: 3px solid rgba(184,55,43,.18); border-radius: 50%;
+}
+.greet { margin: 0 0 6px; color: var(--ink-soft); }
+.score-wrap { position: relative; width: 168px; height: 168px; margin: 4px auto 6px; }
+.gauge { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge circle { fill: none; stroke-width: 9; }
+.gauge-bg { stroke: var(--paper-2); }
+.gauge-fg { stroke: var(--seal); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); }
+.score-num { position: absolute; inset: 0; display: grid; place-content: center; font-family: var(--serif); }
+.score-num span { font-size: 4rem; font-weight: 700; line-height: 1; color: var(--seal); }
+.score-num small { font-size: 1rem; color: var(--ink-soft); }
+.score-title { font-size: 1.6rem; margin: 4px 0 2px; }
+.score-band { margin: 0 0 14px; color: var(--ink-soft); }
+.iljin { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  background: var(--paper-2); border: 1px solid var(--line); font-size: .92rem;
+}
+.chip b { font-family: var(--serif); }
+.chip.good { background: #e6f1e8; border-color: #c4dcc9; color: #2d6a45; }
+.chip.bad { background: #f8e3dc; border-color: #eac3b6; color: #9b3a26; }
+
+/* 해석 */
+.headline { font-family: var(--serif); font-size: 1.08rem; font-weight: 700; margin: 0 0 8px; }
+.summary { margin: 0 0 10px; }
+.relations { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+.relations li { padding: 10px 12px; border-radius: 12px; background: var(--paper-2); font-size: .95rem; border-left: 4px solid var(--line); }
+.relations li.good { border-left-color: var(--good); }
+.relations li.bad { border-left-color: var(--bad); }
+.relations .tag { font-weight: 700; margin-right: 6px; }
+.strength { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+
+/* 분야별 */
+.subs { display: grid; gap: 10px; }
+.sub { display: grid; grid-template-columns: 4.2em 1fr 2.4em; align-items: center; gap: 10px; }
+.bar { height: 10px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--seal)); transition: width .9s ease; }
+.sub b { text-align: right; font-family: var(--serif); }
+
+/* 행운 */
+.lucky { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.luck {
+  background: var(--paper-2); border-radius: 14px; padding: 12px; display: grid; gap: 4px;
+  border: 1px dashed var(--line);
+}
+.luck small { color: var(--ink-soft); font-size: .82rem; }
+.luck b { font-size: 1.02rem; line-height: 1.35; }
+.luck .ico { width: 34px; height: 34px; }
+.swatch { width: 34px; height: 34px; border-radius: 10px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); }
+
+.tips { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.notes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .93rem; color: var(--ink-soft); }
+.footnote { text-align: center; color: #fff4e4; font-size: .88rem; opacity: .9; margin: 4px 0 10px; }
+
+/* 원국 */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.pillar { background: var(--paper-2); border-radius: 12px; padding: 8px 4px; }
+.pillar small { display: block; color: var(--ink-soft); font-size: .8rem; }
+.pillar .hz { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; line-height: 1.25; display: block; }
+.pillar .hz em { font-style: normal; font-size: .72rem; display: block; font-family: var(--sans); font-weight: 400; color: var(--ink-soft); line-height: 1.2; margin-bottom: 4px; }
+.pillar.me { outline: 2px solid var(--seal); }
+.pillar.empty .hz { color: #c9b89b; }
+.el-0 { color: #3f8a5c; } .el-1 { color: #c0463a; } .el-2 { color: #a97723; } .el-3 { color: #6f7a86; } .el-4 { color: #2f4b8a; }
+.elements { display: grid; gap: 8px; margin-bottom: 10px; }
+
+/* 부적 */
+.talisman {
+  position: relative; width: min(64vw, 260px); aspect-ratio: 5 / 8; margin: 12px auto 6px;
+  border-radius: 6px; overflow: hidden; box-shadow: 0 6px 20px rgba(80,40,10,.28);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.talisman-msg {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; padding: 26px;
+  background: #fff9ea; border: 3px double var(--seal); border-radius: 6px;
+}
+.talisman-msg p { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; margin: 0; line-height: 1.6; word-break: keep-all; }
+.talisman-stamp {
+  justify-self: center; width: 54px; height: 54px; display: grid; place-items: center;
+  border: 2.5px solid var(--seal); color: var(--seal); border-radius: 8px; font-family: var(--serif); font-weight: 700;
+  transform: rotate(-8deg);
+}
+.talisman-cover { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .6s ease; cursor: grab; }
+.talisman-cover.gone { opacity: 0; pointer-events: none; }
+
+/* 블록 맞추기 */
+.match-head { padding: 10px 12px; margin-bottom: 10px; }
+.match-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; text-align: center; }
+.m3-time b { color: var(--seal); font-variant-numeric: tabular-nums; }
+.m3-time.warn b { animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.match-stats small { display: block; color: var(--ink-soft); font-size: .82rem; }
+.match-stats b { font-family: var(--serif); font-size: 1.3rem; line-height: 1.3; }
+.match-head p { margin: 4px 0 0; text-align: center; line-height: 1.4; }
+/* 판 전체와 타이머가 한 화면에 보이도록 화면 높이에 맞춰 크기 조절 */
+.board-wrap { position: relative; margin: 0 auto 12px; width: min(100%, 440px, calc(100vh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); width: min(100%, 440px, calc(100dvh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); min-width: 260px; }
+.board {
+  position: relative; width: 100%; aspect-ratio: 1; border-radius: 16px; overflow: hidden;
+  background:
+    linear-gradient(rgba(140,95,55,.12) 1px, transparent 1px) 0 0 / 12.5% 12.5%,
+    linear-gradient(90deg, rgba(140,95,55,.12) 1px, transparent 1px) 0 0 / 12.5% 12.5%,
+    #f3e6cc;
+  box-shadow: var(--shadow), inset 0 0 0 3px #e0c9a0;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.tile {
+  position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%;
+  transform: translate(calc(var(--c) * 100%), calc(var(--r) * 100%));
+  transition: transform .22s cubic-bezier(.3,.7,.4,1);
+  will-change: transform;
+}
+.tile .face {
+  width: 90%; height: 90%; margin: 5%; border-radius: 22%; display: grid; place-items: center;
+  background: #fffaf0; box-shadow: 0 2px 0 rgba(90,60,30,.18);
+  transition: transform .18s ease, opacity .18s ease, box-shadow .18s;
+}
+.tile svg { width: 86%; height: 86%; }
+.tile.is-lucky .face { background: #fff4d2; box-shadow: 0 0 0 2px var(--gold), 0 2px 0 rgba(90,60,30,.18); }
+.tile.sel .face { transform: scale(1.1); box-shadow: 0 0 0 3px var(--seal), 0 4px 8px rgba(0,0,0,.2); }
+.tile.pop .face { transform: scale(0); opacity: 0; }
+.tile.hint .face { animation: wiggle .5s ease 3; }
+.board.shake { animation: shake .3s ease; }
+@keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-10deg) scale(1.06); } 75% { transform: rotate(10deg) scale(1.06); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-5px); } 70% { transform: translateX(5px); } }
+.board-toast {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(.9);
+  background: rgba(59,42,29,.9); color: #fff8ec; padding: 8px 16px; border-radius: 999px;
+  font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; white-space: nowrap;
+}
+.board-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* 결과 */
+.board-result {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 16px;
+  background: rgba(59,42,29,.55); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  animation: rise .3s ease;
+}
+.result-card {
+  background: var(--paper); border-radius: var(--radius); padding: 20px 26px; text-align: center;
+  box-shadow: var(--shadow); min-width: 64%; display: grid; gap: 4px; justify-items: center;
+}
+.result-card p { margin: 0; }
+.result-stamp {
+  width: 46px; height: 46px; display: grid; place-items: center; border: 2.5px solid var(--seal); color: var(--seal);
+  border-radius: 8px; font-family: var(--serif); font-weight: 700; font-size: 1.3rem; transform: rotate(-8deg); margin-bottom: 4px;
+}
+.result-title { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; }
+.result-score b { font-family: var(--serif); font-size: 2.6rem; color: var(--seal); line-height: 1.2; }
+.result-card .btn { margin-top: 10px; }
+
+/* 탭바 */
+.tabbar {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(480px, 100%); height: calc(var(--tab-h) + env(safe-area-inset-bottom));
+  padding: 6px 12px env(safe-area-inset-bottom);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: #3b2a1d; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.2);
+  z-index: 10;
+}
+.tabbar a {
+  display: grid; justify-items: center; align-content: center; gap: 1px;
+  color: #d9c6a8; text-decoration: none; font-size: .82rem; border-radius: 14px;
+}
+.tabbar .ti { font-family: var(--serif); font-size: 1.25rem; line-height: 1.2; }
+.tabbar a.on { color: #fff6e4; background: rgba(255,255,255,.08); }
+.tabbar a.on .ti { color: var(--gold); }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--tab-h) + 20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(10px); background: #3b2a1d; color: #fff8ec;
+  padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .25s; pointer-events: none; z-index: 20;
+  max-width: calc(100% - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%); }
+
+.view { animation: rise .35s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (min-width: 520px) {
+  .desk { padding-top: 10px; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="desk">
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">福</span>
+        <div>
+          <div class="brand-name">럭키데스크</div>
+          <div class="brand-sub">사주책상</div>
+        </div>
+      </div>
+      <div class="topbar-date" id="topDate"></div>
+    </header>
+
+    <main id="app">
+      <!-- 첫 실행: 정보 입력 -->
+      <section class="view" id="view-setup" hidden>
+        <div class="paper intro">
+          <p class="eyebrow">처음 한 번만</p>
+          <h1>생년월일을 알려 주세요</h1>
+          <p class="muted">입력한 정보는 <b>이 휴대폰(브라우저)에만</b> 저장돼요. 서버로 보내지 않아요.</p>
+          <form id="setupForm" class="form" autocomplete="off">
+            <label class="field">
+              <span>부를 이름 <small>(선택)</small></span>
+              <input type="text" name="nick" maxlength="12" placeholder="예: 김대리">
+            </label>
+            <label class="field">
+              <span>생년월일 <small>(양력)</small></span>
+              <input type="date" name="birth" required min="1920-01-01" max="2015-12-31">
+            </label>
+            <label class="field">
+              <span>태어난 시간</span>
+              <input type="time" name="time">
+            </label>
+            <label class="check">
+              <input type="checkbox" name="noTime"> 태어난 시간을 몰라요
+            </label>
+            <p class="hint">음력 생일만 아신다면 양력으로 바꿔서 입력해 주세요. 시간을 모르면 시주 없이 계산해요.</p>
+            <button class="btn primary big" type="submit">오늘의 운세 보기</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 오늘의 운세 -->
+      <section class="view" id="view-today" hidden>
+        <div class="day-switch" id="daySwitch" hidden role="tablist" aria-label="날짜 선택">
+          <button type="button" role="tab" data-day="0" id="dayBtn0"></button>
+          <button type="button" role="tab" data-day="1" id="dayBtn1"></button>
+        </div>
+        <div class="paper score-card">
+          <p class="greet" id="greet"></p>
+          <div class="score-wrap">
+            <svg class="gauge" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+              <circle class="gauge-fg" id="gaugeFg" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="score-num"><span id="scoreNum">0</span><small>점</small></div>
+          </div>
+          <h1 class="score-title" id="scoreTitle"></h1>
+          <p class="score-band" id="scoreBand"></p>
+          <div class="iljin" id="iljin"></div>
+        </div>
+
+        <div class="paper reading">
+          <h2><span><span class="dayword">오늘</span>의 해석</span></h2>
+          <p class="headline" id="headline"></p>
+          <p class="summary" id="summary"></p>
+          <ul class="relations" id="relations"></ul>
+          <p class="strength" id="strengthLine"></p>
+        </div>
+
+        <div class="paper">
+          <h2>분야별 기운</h2>
+          <div class="subs" id="subs"></div>
+        </div>
+
+        <div class="paper">
+          <h2><span><span class="dayword">오늘</span>의 행운</span></h2>
+          <div class="lucky" id="lucky"></div>
+        </div>
+
+        <div class="paper">
+          <h2>책상 위 한 줄 팁</h2>
+          <ul class="tips" id="tips"></ul>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="shareBtn" type="button">동료에게 링크 공유</button>
+        </div>
+        <p class="footnote">사주 해석은 재미와 참고용이에요. 오늘 하루도 당신이 주인공!</p>
+      </section>
+
+      <!-- 부적 긁기 -->
+      <section class="view" id="view-talisman" hidden>
+        <div class="paper center">
+          <h2>부적 긁기</h2>
+          <p class="muted">손가락으로 부적을 문질러 오늘의 한마디를 받아 보세요.</p>
+          <div class="talisman" id="talisman">
+            <div class="talisman-msg" id="talismanMsg">
+              <span class="talisman-stamp">今日</span>
+              <p id="talismanLine"></p>
+            </div>
+            <canvas class="talisman-cover" id="talismanCanvas" aria-label="문질러서 긁는 부적"></canvas>
+          </div>
+          <div class="actions">
+            <button class="btn" id="talismanAgain" type="button" hidden>부적 한 장 더</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 블록 맞추기 -->
+      <section class="view" id="view-match" hidden>
+        <div class="paper match-head">
+          <div class="match-stats">
+            <div class="m3-time"><small>남은 시간</small><b id="m3Time">3:00</b></div>
+            <div><small>점수</small><b id="m3Score">0</b></div>
+            <div><small>최고</small><b id="m3Best">0</b></div>
+            <div><small>행운 블록</small><b id="m3Lucky">0</b></div>
+          </div>
+          <p class="muted small" id="m3Guide"></p>
+        </div>
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="문구류 블록 맞추기 판"></div>
+          <div class="board-toast" id="boardToast" aria-live="polite"></div>
+          <div class="board-result" id="boardResult" hidden>
+            <div class="result-card">
+              <span class="result-stamp">終</span>
+              <p class="result-title">시간 종료!</p>
+              <p class="result-score"><b id="resScore">0</b>점</p>
+              <p class="muted small" id="resDetail"></p>
+              <button class="btn primary" id="resAgain" type="button">한 판 더</button>
+            </div>
+          </div>
+        </div>
+        <div class="actions row">
+          <button class="btn" id="m3Hint" type="button">힌트</button>
+          <button class="btn" id="m3New" type="button">새 판</button>
+        </div>
+        <p class="footnote">한 판 3분, 첫 블록을 움직이면 시작돼요. 같은 문구류 3개 이상을 가로·세로로 맞추세요. 다른 화면에 다녀오면 타이머는 멈춰요.</p>
+      </section>
+
+      <!-- 내 사주 -->
+      <section class="view" id="view-me" hidden>
+        <div class="paper">
+          <h2 id="meTitle">내 사주 원국</h2>
+          <div class="pillars" id="pillars"></div>
+          <p class="muted small" id="meBirth"></p>
+        </div>
+        <div class="paper">
+          <h2>오행 분포</h2>
+          <div class="elements" id="elements"></div>
+          <p class="strength" id="meStrength"></p>
+        </div>
+        <div class="paper">
+          <h2>계산 방식</h2>
+          <ul class="notes">
+            <li>양력 생년월일 기준 만세력. 일주는 60갑자 순환, 년·월주는 절기(입춘·절입) 시각으로 계산해요.</li>
+            <li>시주는 한국 표준시와 실제 태양시의 차이를 감안해 30분 보정해요. (자시 23:30~01:30, 23:30 이후 출생은 다음 날 일주)</li>
+            <li>1948~1988년 일부 기간의 서머타임은 반영하지 않아요. 해당되면 태어난 시간에서 1시간을 빼서 입력해 주세요.</li>
+            <li>신강·신약은 오행 비중으로 본 간이 판정이에요.</li>
+          </ul>
+        </div>
+        <div class="actions row">
+          <button class="btn" id="editBtn" type="button">정보 수정</button>
+          <button class="btn ghost" id="resetBtn" type="button">모두 지우기</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" hidden>
+      <a href="#today" data-tab="today"><span class="ti">運</span>오늘</a>
+      <a href="#talisman" data-tab="talisman"><span class="ti">符</span>부적</a>
+      <a href="#match" data-tab="match"><span class="ti">筆</span>블록</a>
+      <a href="#me" data-tab="me"><span class="ti">命</span>내 사주</a>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  // js/saju.js
+  var STEMS = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  var STEMS_HANJA = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  var BRANCHES = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  var BRANCHES_HANJA = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  var ZODIAC = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
+  var ELEMENTS = ["목", "화", "토", "금", "수"];
+  var ELEMENTS_HANJA = ["木", "火", "土", "金", "水"];
+  var BRANCH_ELEMENT = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+  var BRANCH_MAIN_STEM = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+  var stemElement = (s) => Math.floor(s / 2);
+  var isYang = (s) => s % 2 === 0;
+  function pillar(stem, branch) {
+    return {
+      stem,
+      branch,
+      name: STEMS[stem] + BRANCHES[branch],
+      hanja: STEMS_HANJA[stem] + BRANCHES_HANJA[branch]
+    };
+  }
+  function jdn(y, m, d) {
+    return Math.floor(Date.UTC(y, m - 1, d) / 864e5) + 2440588;
+  }
+  function dayPillar(y, m, d) {
+    const idx = ((jdn(y, m, d) + 49) % 60 + 60) % 60;
+    return pillar(idx % 10, idx % 12);
+  }
+  function sunLongitude(jd) {
+    const T = (jd - 2451545) / 36525;
+    const rad = Math.PI / 180;
+    const L0 = 280.46646 + 36000.76983 * T + 3032e-7 * T * T;
+    const M = (357.52911 + 35999.05029 * T - 1537e-7 * T * T) * rad;
+    const C = (1.914602 - 4817e-6 * T - 14e-6 * T * T) * Math.sin(M) + (0.019993 - 101e-6 * T) * Math.sin(2 * M) + 289e-6 * Math.sin(3 * M);
+    const omega = (125.04 - 1934.136 * T) * rad;
+    const lon = L0 + C - 569e-5 - 478e-5 * Math.sin(omega);
+    return (lon % 360 + 360) % 360;
+  }
+  function jdFromKST(y, m, d, hh = 12, mm = 0) {
+    const ms = Date.UTC(y, m - 1, d, hh - 9, mm);
+    return ms / 864e5 + 24405875e-1;
+  }
+  function solarMonthIndex(jd) {
+    const lon = sunLongitude(jd);
+    return Math.floor(((lon - 315) % 360 + 360) % 360 / 30);
+  }
+  function yearPillarAt(y, m, monthIdx) {
+    const sajuYear = m <= 2 && monthIdx >= 10 ? y - 1 : y;
+    const s = ((sajuYear - 4) % 10 + 10) % 10;
+    const b = ((sajuYear - 4) % 12 + 12) % 12;
+    return { ...pillar(s, b), year: sajuYear };
+  }
+  function monthPillarAt(yearStem, monthIdx) {
+    const s = (yearStem % 5 * 2 + 2 + monthIdx) % 10;
+    const b = (monthIdx + 2) % 12;
+    return pillar(s, b);
+  }
+  function addDays(y, m, d, n) {
+    const t = new Date(Date.UTC(y, m - 1, d + n));
+    return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()];
+  }
+  function hourBranchOf(hh, mm) {
+    const t = hh * 60 + mm - 30;
+    const tt = (t % 1440 + 1440) % 1440;
+    return Math.floor((tt + 60) / 120) % 12;
+  }
+  function hourPillar(dayStem, hourBranch) {
+    return pillar((dayStem % 5 * 2 + hourBranch) % 10, hourBranch);
+  }
+  function computeSaju(b) {
+    const hasTime = b.hh !== null && b.hh !== void 0 && !Number.isNaN(b.hh);
+    const hh = hasTime ? b.hh : 12;
+    const mm = hasTime ? b.mm || 0 : 0;
+    const jd = jdFromKST(b.y, b.m, b.d, hh, mm);
+    const mIdx = solarMonthIndex(jd);
+    const year = yearPillarAt(b.y, b.m, mIdx);
+    const month = monthPillarAt(year.stem, mIdx);
+    let [dy, dm, dd] = [b.y, b.m, b.d];
+    if (hasTime && hh * 60 + mm >= 23 * 60 + 30) [dy, dm, dd] = addDays(b.y, b.m, b.d, 1);
+    const day = dayPillar(dy, dm, dd);
+    const hour = hasTime ? hourPillar(day.stem, hourBranchOf(hh, mm)) : null;
+    return { year, month, day, hour, hasTime };
+  }
+  var TEN_GODS = {
+    same: ["비견", "겁재"],
+    output: ["식신", "상관"],
+    wealth: ["편재", "정재"],
+    officer: ["편관", "정관"],
+    resource: ["편인", "정인"]
+  };
+  var CATS = ["same", "output", "wealth", "officer", "resource"];
+  function tenGod(me, other) {
+    const d = (stemElement(other) - stemElement(me) + 5) % 5;
+    const cat = CATS[d];
+    const samePolarity = isYang(me) === isYang(other);
+    return { cat, name: TEN_GODS[cat][samePolarity ? 0 : 1] };
+  }
+  var pairKey = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
+  var STEM_COMBINE = { "0-5": 2, "1-6": 3, "2-7": 4, "3-8": 0, "4-9": 1 };
+  var STEM_CLASH = /* @__PURE__ */ new Set(["0-6", "1-7", "2-8", "3-9"]);
+  var BRANCH_COMBINE = { "0-1": 2, "2-11": 0, "3-10": 1, "4-9": 3, "5-8": 4, "6-7": 1 };
+  var BRANCH_HARM = /* @__PURE__ */ new Set(["0-7", "1-6", "2-5", "3-4", "8-11", "9-10"]);
+  var BRANCH_BREAK = /* @__PURE__ */ new Set(["0-9", "3-6", "1-4", "7-10", "2-11", "5-8"]);
+  var TRIADS = [
+    [8, 0, 4, 4],
+    // 신자진 수국
+    [2, 6, 10, 1],
+    // 인오술 화국
+    [5, 9, 1, 3],
+    // 사유축 금국
+    [11, 3, 7, 0]
+    // 해묘미 목국
+  ];
+  var PUNISH = [
+    /* @__PURE__ */ new Set([2, 5, 8]),
+    // 인사신 (무은지형)
+    /* @__PURE__ */ new Set([1, 10, 7])
+    // 축술미 (지세지형)
+  ];
+  function stemRelation(a, b) {
+    const k = pairKey(a, b);
+    if (k in STEM_COMBINE) return { type: "합", element: STEM_COMBINE[k] };
+    if (STEM_CLASH.has(k)) return { type: "충" };
+    return null;
+  }
+  function branchRelations(a, b) {
+    const out = [];
+    const k = pairKey(a, b);
+    if (Math.abs(a - b) === 6) out.push({ type: "충" });
+    if (k in BRANCH_COMBINE) out.push({ type: "육합", element: BRANCH_COMBINE[k] });
+    for (const t of TRIADS) {
+      if (a !== b && t.slice(0, 3).includes(a) && t.slice(0, 3).includes(b) && (a === t[1] || b === t[1])) {
+        out.push({ type: "삼합", element: t[3] });
+      }
+    }
+    if (a !== b && PUNISH.some((s) => s.has(a) && s.has(b))) out.push({ type: "형" });
+    if (k === "0-3") out.push({ type: "형" });
+    if (a === b && [4, 6, 9, 11].includes(a)) out.push({ type: "형", self: true });
+    if (BRANCH_HARM.has(k)) out.push({ type: "해" });
+    if (BRANCH_BREAK.has(k) && !out.some((r) => r.type === "육합")) out.push({ type: "파" });
+    return out;
+  }
+  function strengthOf(saju2) {
+    const me = stemElement(saju2.day.stem);
+    const items = [
+      [stemElement(saju2.year.stem), 1],
+      [stemElement(saju2.month.stem), 1],
+      [BRANCH_ELEMENT[saju2.year.branch], 1],
+      [BRANCH_ELEMENT[saju2.month.branch], 2.5],
+      [BRANCH_ELEMENT[saju2.day.branch], 1.3]
+    ];
+    if (saju2.hour) {
+      items.push([stemElement(saju2.hour.stem), 1]);
+      items.push([BRANCH_ELEMENT[saju2.hour.branch], 1]);
+    }
+    let support = 0;
+    let total = 0;
+    for (const [el, w] of items) {
+      total += w;
+      const d = (el - me + 5) % 5;
+      if (d === 0 || d === 4) support += w;
+    }
+    const ratio = support / total;
+    return { ratio, strong: ratio >= 0.45, label: ratio >= 0.6 ? "신강" : ratio >= 0.45 ? "중화에 가까운 신강" : ratio >= 0.3 ? "중화에 가까운 신약" : "신약" };
+  }
+  function elementCounts(saju2) {
+    const counts = [0, 0, 0, 0, 0];
+    for (const p of [saju2.year, saju2.month, saju2.day, saju2.hour]) {
+      if (!p) continue;
+      counts[stemElement(p.stem)]++;
+      counts[BRANCH_ELEMENT[p.branch]]++;
+    }
+    return counts;
+  }
+
+  // js/fortune.js
+  function hashStr(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = a + 1831565813 >>> 0;
+      let t = a;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+  function josa(word, pair) {
+    const base = word.replace(/\([^)]*\)$/, "");
+    const ch = base.charCodeAt(base.length - 1);
+    const isHangul = ch >= 44032 && ch <= 55203;
+    const jong = isHangul ? (ch - 44032) % 28 : 0;
+    const has = jong !== 0;
+    switch (pair) {
+      case "이":
+      case "가":
+        return word + (has ? "이" : "가");
+      case "을":
+      case "를":
+        return word + (has ? "을" : "를");
+      case "은":
+      case "는":
+        return word + (has ? "은" : "는");
+      case "과":
+      case "와":
+        return word + (has ? "과" : "와");
+      case "으로":
+      case "로":
+        return word + (has && jong !== 8 ? "으로" : "로");
+      case "이에요":
+      case "예요":
+        return word + (has ? "이에요" : "예요");
+      default:
+        return word + pair;
+    }
+  }
+  var HANJA_GOD = { 비견: "比肩", 겁재: "劫財", 식신: "食神", 상관: "傷官", 편재: "偏財", 정재: "正財", 편관: "偏官", 정관: "正官", 편인: "偏印", 정인: "正印" };
+  var LUCK = [
+    {
+      // 목
+      colors: [{ name: "초록", hex: "#4f9d69" }, { name: "연두", hex: "#8cbf5a" }, { name: "청록", hex: "#2f8f83" }],
+      accessories: ["나무 비즈 팔찌", "초록빛 손목시계 줄", "식물 모양 키링", "리넨 손수건"],
+      stationery: ["나무 연필", "초록 형광펜", "대나무 자", "연두색 인덱스 탭"],
+      numbers: [3, 8]
+    },
+    {
+      // 화
+      colors: [{ name: "다홍", hex: "#e05a47" }, { name: "주황", hex: "#ec8a3c" }, { name: "자주", hex: "#b0446a" }],
+      accessories: ["붉은 실 팔찌", "주황색 머리끈", "루비빛 귀걸이", "빨간 양말"],
+      stationery: ["빨간 펜", "주황 포스트잇", "빨간 인주", "다홍색 플래그 스티커"],
+      numbers: [2, 7]
+    },
+    {
+      // 토
+      colors: [{ name: "노랑", hex: "#e9b93a" }, { name: "황토", hex: "#c58b3f" }, { name: "베이지", hex: "#d8bf94" }],
+      accessories: ["호박색 반지", "가죽 카드지갑", "베이지 스카프", "도자기 머그잔"],
+      stationery: ["노란 포스트잇", "크라프트 노트", "갈색 가죽 다이어리", "네모난 도장"],
+      numbers: [5, 10]
+    },
+    {
+      // 금
+      colors: [{ name: "은색", hex: "#9aa5b1" }, { name: "흰색", hex: "#e9e5dc" }, { name: "금색", hex: "#c9a54a" }],
+      accessories: ["은반지", "메탈 시계", "진주 귀걸이", "흰 셔츠"],
+      stationery: ["메탈 클립", "은색 볼펜", "스테인리스 스테이플러", "흰 수정테이프"],
+      numbers: [4, 9]
+    },
+    {
+      // 수
+      colors: [{ name: "남색", hex: "#2f4b8a" }, { name: "검정", hex: "#33363d" }, { name: "하늘색", hex: "#5b8fc9" }],
+      accessories: ["남색 넥타이", "검정 머리핀", "물방울 모양 펜던트", "네이비 카디건"],
+      stationery: ["남색 볼펜", "검정 만년필", "파란 형광펜", "투명 파일철"],
+      numbers: [1, 6]
+    }
+  ];
+  var GOD_TEXT = {
+    비견: {
+      gist: "나와 같은 기운이 들어와 뚝심이 서는 날",
+      work: ["혼자 밀고 나가는 일에 힘이 붙어요.", "내 의견에 확신이 생기지만, 동료와 고집이 부딪힐 수 있어요."],
+      tip: ["협업할 땐 역할을 먼저 나누면 깔끔해요.", "오늘은 “같이 하자”보다 “이건 제가 맡을게요”가 잘 통해요."]
+    },
+    겁재: {
+      gist: "경쟁심이 올라오고 기운이 분산되기 쉬운 날",
+      work: ["비교와 경쟁이 신경 쓰일 수 있어요.", "내 몫을 챙기려다 지출이나 에너지가 새기 쉬워요."],
+      tip: ["남의 속도보다 내 일정표를 기준으로 움직이세요.", "즉흥 결제나 내기는 오늘은 한 번 참아 두세요."]
+    },
+    식신: {
+      gist: "하고 싶은 말과 아이디어가 술술 나오는 날",
+      work: ["기획·글쓰기·정리 업무가 손에 잘 붙어요.", "분위기를 부드럽게 만드는 힘이 있어 회의가 순해요."],
+      tip: ["미뤄 둔 문서를 오늘 끝내 보세요.", "점심은 맛있는 걸로 챙기면 오후 컨디션이 확 달라져요."]
+    },
+    상관: {
+      gist: "재치와 표현력이 날카로워지는 날",
+      work: ["번뜩이는 아이디어가 많지만, 말이 앞서면 윗사람과 어긋날 수 있어요.", "틀을 깨는 제안이 잘 떠올라요."],
+      tip: ["피드백은 쿠션 한마디를 깔고 시작하세요.", "메일은 보내기 전에 한 번만 더 읽어 보세요."]
+    },
+    편재: {
+      gist: "활동 반경이 넓어지고 기회가 스치는 날",
+      work: ["외근·영업·새 사람과의 연결에 운이 붙어요.", "여러 일을 동시에 굴리는 감각이 좋아요."],
+      tip: ["먼저 연락하는 쪽이 이득을 봐요.", "큰 결정보다는 가능성 탐색에 쓰기 좋은 날이에요."]
+    },
+    정재: {
+      gist: "차곡차곡 쌓는 일이 결실을 맺는 날",
+      work: ["꼼꼼한 정산·검토·마감 업무가 잘 풀려요.", "성실하게 해 온 일이 인정받기 쉬워요."],
+      tip: ["할 일 목록을 위에서부터 하나씩 지워 보세요.", "숫자는 두 번 확인하면 칭찬으로 돌아와요."]
+    },
+    편관: {
+      gist: "압박과 긴장이 들어오지만 버티면 힘이 되는 날",
+      work: ["갑작스런 지시나 급한 일정이 생길 수 있어요.", "책임감이 커지는 만큼 피로도 쌓이기 쉬워요."],
+      tip: ["우선순위를 셋만 정하고 나머지는 내일로 넘기세요.", "어깨에 힘을 빼고, 물 한 잔 마시고 시작해요."]
+    },
+    정관: {
+      gist: "질서와 신뢰가 서는, 평가에 유리한 날",
+      work: ["보고·결재·공식 자리에서 좋은 인상을 남겨요.", "규칙대로 처리한 일이 깔끔하게 마무리돼요."],
+      tip: ["중요한 보고는 오늘 올리면 좋아요.", "단정한 옷차림이 신뢰를 한 칸 더 올려 줘요."]
+    },
+    편인: {
+      gist: "직감이 예민해지고 생각이 깊어지는 날",
+      work: ["분석·리서치·문제 해결에 집중력이 좋아요.", "생각이 많아져 결정을 미루게 될 수 있어요."],
+      tip: ["떠오른 아이디어는 바로 메모해 두세요.", "혼자 집중할 시간을 30분만 확보해 보세요."]
+    },
+    정인: {
+      gist: "도움과 배움이 들어오는 든든한 날",
+      work: ["선배나 상사의 도움을 받기 쉬워요.", "공부·교육·문서 검토에 운이 따라요."],
+      tip: ["막히는 일은 혼자 끙끙대지 말고 물어보세요.", "감사 인사 한마디가 오늘의 복을 불러요."]
+    }
+  };
+  var REL_TEXT = {
+    천간합: (my, td) => `일간 ${josa(my, "과")} 오늘의 천간 ${josa(td, "이")} 합(合)을 이뤄, 사람과 일이 자연스럽게 엮이는 기운이 있어요.`,
+    천간충: (my, td) => `일간 ${josa(my, "과")} 오늘의 천간 ${josa(td, "이")} 부딪혀, 생각과 방향이 엇갈리기 쉬워요.`,
+    충: (my, td) => `내 일지 ${josa(my, "과")} 오늘의 ${josa(td, "이")} 충(沖)을 이뤄, 말이 엇갈리거나 일정이 흔들리기 쉬운 날이에요.`,
+    육합: (my, td) => `내 일지 ${josa(my, "과")} 오늘의 ${josa(td, "이")} 육합(六合)이라, 마음 맞는 사람을 만나기 좋아요.`,
+    삼합: (my, td) => `내 일지 ${josa(my, "과")} 오늘의 ${josa(td, "이")} 반합(半合)을 이뤄, 팀워크에 힘이 실려요.`,
+    형: (my, td) => `내 일지 ${josa(my, "과")} 오늘의 ${td} 사이에 형(刑)이 있어, 사소한 마찰이나 실수에 주의가 필요해요.`,
+    해: (my, td) => `내 일지 ${josa(my, "과")} 오늘의 ${josa(td, "이")} 해(害)라서, 오해가 생기기 쉬우니 말은 분명하게 해요.`,
+    파: (my, td) => `내 일지 ${josa(my, "과")} 오늘의 ${josa(td, "이")} 파(破)라서, 계획이 살짝 틀어질 수 있어요.`,
+    띠충: (my, td) => `내 띠(${my})와 오늘(${td})이 충이라, 이동이나 외근 때는 시간 여유를 두세요.`
+  };
+  var CAT_EFFECT = {
+    weak: { same: 7, output: -4, wealth: -6, officer: -7, resource: 10 },
+    strong: { same: -3, output: 8, wealth: 9, officer: 5, resource: -2 }
+  };
+  var GOD_BONUS = { 비견: 0, 겁재: -3, 식신: 3, 상관: -2, 편재: 1, 정재: 2, 편관: -3, 정관: 3, 편인: -1, 정인: 3 };
+  function band(score) {
+    if (score >= 90) return "술술 풀리는 날";
+    if (score >= 80) return "기세가 좋은 날";
+    if (score >= 70) return "무난하게 흘러가는 날";
+    if (score >= 60) return "한 템포 쉬어 가는 날";
+    return "조심조심 다독이는 날";
+  }
+  function luckyElement(me, cat, strong, hasClash) {
+    const el = stemElement(me);
+    const rel = (d) => (el + d) % 5;
+    if (hasClash) return strong ? rel(1) : rel(4);
+    switch (cat) {
+      case "officer":
+        return rel(4);
+      // 관인상생 (통관)
+      case "wealth":
+        return strong ? rel(1) : rel(0);
+      case "output":
+        return strong ? rel(2) : rel(4);
+      case "same":
+        return rel(1);
+      case "resource":
+        return strong ? rel(2) : rel(0);
+      default:
+        return rel(4);
+    }
+  }
+  function sentenceJoin(...parts) {
+    return parts.filter(Boolean).join(" ");
+  }
+  function dailyFortune(saju2, date, seedKey2 = "") {
+    const today = dayPillar(date.y, date.m, date.d);
+    const me = saju2.day.stem;
+    const r = rng(hashStr(`${seedKey2}|${date.y}-${date.m}-${date.d}`));
+    const str = strengthOf(saju2);
+    const stemGod = tenGod(me, today.stem);
+    const branchGod = tenGod(me, BRANCH_MAIN_STEM[today.branch]);
+    const effect = CAT_EFFECT[str.strong ? "strong" : "weak"];
+    let score = 72;
+    score += effect[stemGod.cat] + GOD_BONUS[stemGod.name];
+    score += 0.5 * (effect[branchGod.cat] + GOD_BONUS[branchGod.name]);
+    const myStem = `${STEMS[me]}(${STEMS_HANJA[me]})`;
+    const tdStem = `${STEMS[today.stem]}(${STEMS_HANJA[today.stem]})`;
+    const myBr = `${BRANCHES[saju2.day.branch]}(${BRANCHES_HANJA[saju2.day.branch]})`;
+    const tdBr = `${BRANCHES[today.branch]}(${BRANCHES_HANJA[today.branch]})`;
+    const relations = [];
+    const sr = stemRelation(me, today.stem);
+    if (sr?.type === "합") {
+      score += 6;
+      relations.push({ tag: "천간합", good: true, text: REL_TEXT.천간합(myStem, tdStem) });
+    }
+    if (sr?.type === "충") {
+      score -= 5;
+      relations.push({ tag: "천간충", good: false, text: REL_TEXT.천간충(myStem, tdStem) });
+    }
+    const W = { 충: -14, 육합: 8, 삼합: 5, 형: -6, 해: -4, 파: -3 };
+    for (const br of branchRelations(saju2.day.branch, today.branch)) {
+      score += W[br.type];
+      relations.push({ tag: br.type, good: W[br.type] > 0, text: REL_TEXT[br.type](myBr, tdBr) });
+    }
+    const yb = saju2.year.branch;
+    if (Math.abs(yb - today.branch) === 6 && Math.abs(saju2.day.branch - today.branch) !== 6) {
+      score -= 4;
+      relations.push({ tag: "띠충", good: false, text: REL_TEXT.띠충(`${BRANCHES[yb]}띠`, `${tdBr}일`) });
+    }
+    score += Math.round((r() - 0.5) * 8);
+    score = Math.max(38, Math.min(97, Math.round(score)));
+    const hasClash = relations.some((x) => x.tag === "충" || x.tag === "천간충");
+    const luckyEl = luckyElement(me, stemGod.cat, str.strong, hasClash);
+    const L = LUCK[luckyEl];
+    const lucky = {
+      element: luckyEl,
+      color: pick(r, L.colors),
+      accessory: pick(r, L.accessories),
+      stationery: pick(r, L.stationery),
+      number: pick(r, L.numbers)
+    };
+    const g = GOD_TEXT[stemGod.name];
+    const strengthLine = str.strong ? ["output", "wealth", "officer"].includes(stemGod.cat) ? "내 일간의 힘이 넉넉한 편이라, 오늘 들어온 기운을 일로 잘 풀어낼 수 있어요." : "내 일간의 힘이 넉넉한 편이라, 오늘은 기운이 넘쳐 고집으로 번지지 않게만 조절하면 돼요." : ["same", "resource"].includes(stemGod.cat) ? "내 일간의 힘이 여린 편이라, 오늘처럼 받쳐 주는 기운이 반가운 날이에요." : "내 일간의 힘이 여린 편이라, 오늘은 욕심내기보다 체력 배분이 중요해요.";
+    const item = lucky.stationery;
+    const col = lucky.color.name;
+    const closers = hasClash ? [
+      `중요한 보고는 핵심만 짧게, 행운의 ${josa(item, "으로")} 마음을 다잡아 보세요.`,
+      `말이 엇갈려도 당신 탓만은 아니에요. ${col} 소품 하나 곁에 두고 천천히 가요.`
+    ] : score >= 80 ? [
+      `좋은 흐름일 때 미뤄 둔 일 하나만 해치워요. 책상 위 ${josa(item, "이")} 응원하고 있어요.`,
+      `오늘의 기세, 아끼지 말고 써 보세요. 행운 담당은 ${josa(item, "이에요")}.`
+    ] : score >= 65 ? [
+      `무리하지 않아도 충분히 잘하고 있어요. ${item} 하나 챙겨 두면 든든해요.`,
+      `오늘은 70점만 해도 100점이에요. 행운의 ${josa(item, "과")} 함께 가볍게 가요.`
+    ] : [
+      `잘 안 풀려도 오늘 기운 탓일 뿐, 당신 탓이 아니에요. ${josa(item, "으로")} 할 일 하나만 적고 시작해요.`,
+      `쉬어 가는 날도 필요해요. ${col} 소품 곁에 두고, 퇴근길엔 나를 꼭 칭찬해 주세요.`
+    ];
+    const headline = `오늘은 ${STEMS[today.stem]}${BRANCHES[today.branch]}(${today.hanja})일. 내 일간 ${STEMS[me]}${ELEMENTS[stemElement(me)]}(${STEMS_HANJA[me]}${ELEMENTS_HANJA[stemElement(me)]})에게 ${stemGod.name}(${HANJA_GOD[stemGod.name]})${josa(stemGod.name, "이").slice(stemGod.name.length)} 들어오는 날이에요.`;
+    const clashRel = relations.find((x) => x.tag === "충" || x.tag === "천간충");
+    const summary = sentenceJoin(
+      clashRel ? clashRel.tag === "충" ? "오늘은 충(沖)이 들어 말이 엇갈리기 쉬운 날이에요." : "오늘은 천간끼리 부딪혀 생각이 엇갈리기 쉬운 날이에요." : pick(r, g.work),
+      pick(r, g.tip),
+      pick(r, closers)
+    );
+    const sub = (bias) => Math.max(30, Math.min(99, Math.round(score + bias + (r() - 0.5) * 10)));
+    const catBias = {
+      same: [0, -4, -5, 4],
+      output: [4, 3, -2, 2],
+      wealth: [2, 1, 8, -2],
+      officer: [6, -3, 0, -6],
+      resource: [3, 5, -3, 5]
+    }[stemGod.cat];
+    const relBias = hasClash ? -6 : relations.some((x) => x.good) ? 4 : 0;
+    const subs = [
+      { label: "업무운", value: sub(catBias[0]) },
+      { label: "대인운", value: sub(catBias[1] + relBias) },
+      { label: "재물운", value: sub(catBias[2]) },
+      { label: "컨디션", value: sub(catBias[3]) }
+    ];
+    return {
+      date,
+      today,
+      score,
+      band: band(score),
+      stemGod,
+      branchGod,
+      gist: g.gist,
+      godHanja: HANJA_GOD[stemGod.name],
+      headline,
+      summary,
+      relations,
+      strength: str,
+      strengthLine,
+      details: { work: g.work, tips: g.tip },
+      lucky,
+      subs,
+      elementName: `${ELEMENTS[stemElement(me)]}(${ELEMENTS_HANJA[stemElement(me)]})`
+    };
+  }
+  var TALISMAN_LINES = [
+    "오늘 결재는 한 번에 통과! 도장 꽝.",
+    "퇴근 시간은 반드시 온다. 이것은 우주의 법칙.",
+    "실수해도 괜찮아요. 수정 버전이 더 좋아지는 법이니까.",
+    "오늘 마시는 커피가 유난히 맛있을 거예요.",
+    "말 한마디로 천 냥 빚을 갚는 날. 칭찬부터 건네 보세요.",
+    "회의가 예정보다 일찍 끝나는 기적이 찾아옵니다.",
+    "받은편지함이 조용한 오후가 선물처럼 옵니다.",
+    "당신 덕분에 오늘 누군가 한숨 돌렸어요.",
+    "어려운 메일은 오늘 보내면 답이 순하게 와요.",
+    "책상 정리 5분이 오후의 집중력 2시간을 불러와요.",
+    "귀인은 의외로 가까이, 옆자리에 앉아 있어요.",
+    "느려도 괜찮아요. 방향만 맞으면 도착합니다.",
+    "오늘의 점심 메뉴 선택, 대성공이 예약되어 있어요.",
+    "막힌 일은 산책 한 바퀴 뒤에 풀립니다.",
+    "“확인했습니다” 한마디에 복이 붙어 오는 날.",
+    "숨 한 번 깊게. 지금 그 걱정의 절반은 오지 않아요.",
+    "작은 칭찬이 큰 성과로 돌아오는 날이에요.",
+    "오늘 쓴 메모가 다음 주의 나를 구합니다.",
+    "엘리베이터 문이 딱 맞춰 열리는 하루.",
+    "거절도 실력이에요. 오늘은 정중하게 “다음에요”.",
+    "당신의 꼼꼼함, 누군가 분명히 보고 있어요.",
+    "물 한 잔이 부적보다 효과 좋을 때가 있어요. 지금 마셔요.",
+    "오늘은 칼퇴의 기운이 서려 있습니다.",
+    "모니터 밝기 한 칸 낮추고, 마음도 한 칸 내려놓아요.",
+    "좋은 소식은 오후 세 시쯤 도착 예정.",
+    "어제보다 1%만 나아도 오늘은 성공이에요.",
+    "오늘 당신의 말에는 설득의 기운이 깃들어 있어요.",
+    "키보드 위의 손끝에 행운이 머뭅니다. 오타도 줄어요.",
+    "쉬는 시간을 지키는 것도 일 잘하는 사람의 습관.",
+    "복(福)은 웃는 책상에 먼저 찾아와요.",
+    "내일의 일은 내일의 나에게. 오늘은 여기까지 잘했어요.",
+    "예상 못 한 간식이 책상 위에 도착할 조짐!",
+    "지금 고민 중인 그 선택, 생각보다 괜찮은 쪽이에요.",
+    "오늘은 프린터도 종이 걸림 없이 순순히 따라 줍니다.",
+    "꼬인 일정이 스르륵 풀리는 부적, 효험 발동.",
+    "마감은 지켜지고, 당신은 지켜집니다.",
+    "먼저 건넨 인사가 좋은 인연으로 돌아와요.",
+    "“이 정도면 됐다”가 정답인 날도 있어요.",
+    "당신의 성실함이 곧 가장 센 부적입니다.",
+    "한 템포 쉬면 두 템포 앞서 갑니다."
+  ];
+  function talismanLine(seedKey2, date, extra = 0) {
+    const r = rng(hashStr(`talisman|${seedKey2}|${date.y}-${date.m}-${date.d}|${extra}`));
+    return TALISMAN_LINES[Math.floor(r() * TALISMAN_LINES.length)];
+  }
+
+  // js/icons.js
+  var shade = (hex, amt) => {
+    const n = parseInt(hex.slice(1), 16);
+    const f = (v) => Math.max(0, Math.min(255, Math.round(v + amt)));
+    const r = f(n >> 16), g = f(n >> 8 & 255), b = f(n & 255);
+    return `#${(1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1)}`;
+  };
+  var ICONS = {
+    // 연필
+    pencil: (c) => `<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 24 24)">
+    <rect x="8" y="17" width="26" height="14" rx="2" fill="${c}"/>
+    <rect x="8" y="17" width="26" height="4.6" fill="${shade(c, 30)}"/>
+    <rect x="8" y="26.4" width="26" height="4.6" fill="${shade(c, -30)}"/>
+    <rect x="3" y="17" width="6" height="14" rx="2" fill="#e79aa0"/><rect x="7.5" y="17" width="2.5" height="14" fill="#c9c2b5"/>
+    <path d="M34 17 L44 24 L34 31 Z" fill="#f1d3a6"/><path d="M40.5 21.6 L44 24 L40.5 26.4 Z" fill="#3b2a1d"/></g></svg>`,
+    // 지우개
+    eraser: (c) => `<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-20 24 24)">
+    <rect x="6" y="15" width="36" height="18" rx="5" fill="#fff" stroke="${shade(c, -40)}" stroke-width="1.5"/>
+    <rect x="17" y="13.5" width="20" height="21" rx="2" fill="${c}"/>
+    <rect x="17" y="13.5" width="20" height="5" fill="${shade(c, 25)}"/>
+    <path d="M21 26h12" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g></svg>`,
+    // 포스트잇
+    sticky: (c) => `<svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M8 8h32v22L30 40H8z" fill="${c}"/>
+    <path d="M40 30H30v10z" fill="${shade(c, -35)}"/>
+    <path d="M14 17h20M14 23h16" stroke="${shade(c, -55)}" stroke-width="2.2" stroke-linecap="round" opacity=".55"/></svg>`,
+    // 클립
+    clip: (c) => `<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(30 24 24)">
+    <path d="M19 33V13a6 6 0 0 1 12 0v22a9 9 0 0 1-18 0V17" fill="none" stroke="${shade(c, -45)}" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M19 33V13a6 6 0 0 1 12 0v22a9 9 0 0 1-18 0V17" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/></g></svg>`,
+    // 볼펜
+    pen: (c) => `<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 24 24)">
+    <rect x="6" y="19" width="28" height="10" rx="4" fill="${c}"/>
+    <rect x="6" y="19" width="28" height="3.4" rx="1.7" fill="${shade(c, 35)}"/>
+    <rect x="10" y="15.5" width="13" height="3.5" rx="1.5" fill="${shade(c, -35)}"/>
+    <path d="M34 20.5 L42 24 L34 27.5 Z" fill="#d7d2c8"/><circle cx="42.3" cy="24" r="1.3" fill="#3b2a1d"/>
+    <rect x="2.5" y="21" width="4" height="6" rx="1.5" fill="${shade(c, -35)}"/></g></svg>`,
+    // 압정
+    pin: (c) => `<svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 30 L24 44" stroke="#9aa0a6" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="24" cy="29" rx="13" ry="4" fill="${shade(c, -30)}"/>
+    <path d="M17 12h14l-2 15H19z" fill="${c}"/>
+    <ellipse cx="24" cy="11" rx="10" ry="4.5" fill="${shade(c, 25)}"/></svg>`
+  };
+  var NAMES = { pencil: "연필", eraser: "지우개", sticky: "포스트잇", clip: "클립", pen: "볼펜", pin: "압정" };
+
+  // js/scratch.js
+  function createScratch(canvas, { onReveal }) {
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    let w = 0, h = 0, dpr = 1;
+    let drawing = false, last = null, moves = 0, revealed = false;
+    function drawCover() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return false;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#f4d771");
+      g.addColorStop(1, "#e6bb45");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 260; i++) {
+        ctx.fillStyle = `rgba(150,100,20,${Math.random() * 0.08})`;
+        ctx.fillRect(Math.random() * w, Math.random() * h, Math.random() * 18 + 2, 1);
+      }
+      const red = "#b8281f";
+      ctx.strokeStyle = red;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(10, 10, w - 20, h - 20);
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(16, 16, w - 32, h - 32);
+      ctx.fillStyle = red;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const serif = "'Gowun Batang', 'Noto Serif KR', serif";
+      ctx.font = `700 ${w * 0.11}px ${serif}`;
+      ctx.fillText("勅令", w / 2, h * 0.12);
+      ctx.font = `700 ${w * 0.32}px ${serif}`;
+      ctx.fillText("福", w / 2, h * 0.32);
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      const cx = w / 2;
+      ctx.moveTo(cx, h * 0.55);
+      for (let i = 0; i < 6; i++) {
+        const y = h * (0.57 + i * 0.045);
+        ctx.quadraticCurveTo(cx + (i % 2 ? -1 : 1) * w * 0.22, y, cx, y + h * 0.022);
+      }
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.22, h * 0.56);
+      ctx.lineTo(cx + w * 0.22, h * 0.56);
+      ctx.moveTo(cx - w * 0.16, h * 0.84);
+      ctx.lineTo(cx + w * 0.16, h * 0.84);
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cx - w * 0.09, h * 0.865, w * 0.18, w * 0.18 * 0.62);
+      ctx.font = `700 ${w * 0.065}px ${serif}`;
+      ctx.fillText("大吉", cx, h * 0.865 + w * 0.056);
+      ctx.fillStyle = "rgba(80,30,10,.75)";
+      ctx.font = `700 ${Math.max(13, w * 0.05)}px 'Gowun Dodum', sans-serif`;
+      ctx.fillText("여기를 문질러 보세요", cx, h * 0.495);
+      revealed = false;
+      moves = 0;
+      canvas.classList.remove("gone");
+      return true;
+    }
+    const pos = (e) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    function scratchLine(a, b) {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineWidth = Math.max(26, w * 0.12);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    function clearedRatio() {
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let clear = 0, total = 0;
+      for (let i = 3; i < data.length; i += 4 * 24) {
+        total++;
+        if (data[i] < 40) clear++;
+      }
+      return clear / total;
+    }
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      canvas.classList.add("gone");
+      navigator.vibrate?.(30);
+      onReveal?.();
+    }
+    canvas.addEventListener("pointerdown", (e) => {
+      if (revealed) return;
+      drawing = true;
+      last = pos(e);
+      canvas.setPointerCapture?.(e.pointerId);
+      scratchLine(last, { x: last.x + 0.1, y: last.y });
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing || revealed) return;
+      const p = pos(e);
+      scratchLine(last, p);
+      last = p;
+      if (++moves % 10 === 0 && clearedRatio() > 0.5) reveal();
+    });
+    const end = () => {
+      if (drawing && !revealed && clearedRatio() > 0.5) reveal();
+      drawing = false;
+    };
+    canvas.addEventListener("pointerup", end);
+    canvas.addEventListener("pointercancel", end);
+    return {
+      reset: drawCover,
+      showRevealed() {
+        revealed = true;
+        canvas.classList.add("gone");
+      },
+      get revealed() {
+        return revealed;
+      }
+    };
+  }
+
+  // js/match3.js
+  var N = 8;
+  var ROUND_MS = 3 * 60 * 1e3;
+  var wait = (ms) => new Promise((res) => setTimeout(res, ms));
+  function createMatch3(board, { types, luckyIndex, storage, onChange, toast: toast2, onTime, onEnd }) {
+    let grid = [];
+    let busy = false;
+    let selected = null;
+    let state = { score: 0, lucky: 0, best: storage.load().best || 0 };
+    let hintTimer = null;
+    let remaining = ROUND_MS;
+    let started = false, paused = false, timeUp = false, ended = false;
+    let ticker = null, lastTick = 0;
+    function tick() {
+      const now = performance.now();
+      remaining = Math.max(0, remaining - (now - lastTick));
+      lastTick = now;
+      onTime?.(remaining, { started, paused });
+      if (remaining <= 0) {
+        stopTicker();
+        timeUp = true;
+        if (!busy) finish();
+      }
+    }
+    function startTicker() {
+      stopTicker();
+      lastTick = performance.now();
+      ticker = setInterval(tick, 200);
+    }
+    function stopTicker() {
+      clearInterval(ticker);
+      ticker = null;
+    }
+    function finish() {
+      if (ended) return;
+      ended = true;
+      clearSel();
+      clearHint();
+      const newBest = state.score > 0 && state.score >= state.best;
+      onEnd?.({ score: state.score, lucky: state.lucky, best: state.best, newBest });
+    }
+    const isLucky = (t) => t === luckyIndex;
+    function makeTile(t, r, c, fromRow = r) {
+      const el = document.createElement("div");
+      el.className = "tile" + (isLucky(t) ? " is-lucky" : "");
+      el.innerHTML = `<div class="face">${ICONS[types[t].key](types[t].color)}</div>`;
+      el.setAttribute("role", "gridcell");
+      el.setAttribute("aria-label", types[t].label);
+      el.style.setProperty("--c", c);
+      el.style.setProperty("--r", fromRow);
+      board.appendChild(el);
+      return { t, el };
+    }
+    const place = (tile, r, c) => {
+      tile.el.style.setProperty("--r", r);
+      tile.el.style.setProperty("--c", c);
+    };
+    const randType = () => Math.floor(Math.random() * types.length);
+    function typeAt(g, r, c) {
+      return r >= 0 && r < N && c >= 0 && c < N && g[r][c] ? g[r][c].t : -1;
+    }
+    function build() {
+      board.innerHTML = "";
+      let tries = 0;
+      do {
+        const tg = [];
+        for (let r = 0; r < N; r++) {
+          tg.push([]);
+          for (let c = 0; c < N; c++) {
+            let t;
+            do {
+              t = randType();
+            } while (c >= 2 && tg[r][c - 1] === t && tg[r][c - 2] === t || r >= 2 && tg[r - 1][c] === t && tg[r - 2][c] === t);
+            tg[r].push(t);
+          }
+        }
+        grid = tg.map((row) => row.map((t) => ({ t })));
+        tries++;
+      } while (!findMove() && tries < 50);
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        grid[r][c] = makeTile(grid[r][c].t, r, c);
+      }
+    }
+    function findMatches(g = grid) {
+      const cells = /* @__PURE__ */ new Set();
+      const runs = [];
+      for (let r = 0; r < N; r++) {
+        let c = 0;
+        while (c < N) {
+          const t = typeAt(g, r, c);
+          let e = c + 1;
+          while (e < N && typeAt(g, r, e) === t) e++;
+          if (t >= 0 && e - c >= 3) {
+            runs.push({ t, len: e - c });
+            for (let k = c; k < e; k++) cells.add(r * N + k);
+          }
+          c = e;
+        }
+      }
+      for (let c = 0; c < N; c++) {
+        let r = 0;
+        while (r < N) {
+          const t = typeAt(g, r, c);
+          let e = r + 1;
+          while (e < N && typeAt(g, e, c) === t) e++;
+          if (t >= 0 && e - r >= 3) {
+            runs.push({ t, len: e - r });
+            for (let k = r; k < e; k++) cells.add(k * N + c);
+          }
+          r = e;
+        }
+      }
+      return { cells, runs };
+    }
+    function findMove() {
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        for (const [dr, dc] of [[0, 1], [1, 0]]) {
+          const r2 = r + dr, c2 = c + dc;
+          if (r2 >= N || c2 >= N) continue;
+          [grid[r][c], grid[r2][c2]] = [grid[r2][c2], grid[r][c]];
+          const ok = findMatches().cells.size > 0;
+          [grid[r][c], grid[r2][c2]] = [grid[r2][c2], grid[r][c]];
+          if (ok) return [[r, c], [r2, c2]];
+        }
+      }
+      return null;
+    }
+    function addScore(n, luckyCount) {
+      state.score += n;
+      state.lucky += luckyCount;
+      if (state.score > state.best) state.best = state.score;
+      storage.save({ best: state.best });
+      onChange(state);
+    }
+    async function resolve() {
+      let combo = 1;
+      for (; ; ) {
+        const { cells, runs } = findMatches();
+        if (!cells.size) break;
+        const mult = 1 + (combo - 1) * 0.5;
+        let base = 0;
+        for (const run of runs) base += run.len >= 5 ? 100 : run.len === 4 ? 60 : 30;
+        let luckyCount = 0;
+        cells.forEach((i) => {
+          if (isLucky(grid[Math.floor(i / N)][i % N].t)) luckyCount++;
+        });
+        const bonus = luckyCount * 15;
+        const gained = Math.round((base + bonus) * mult);
+        addScore(gained, luckyCount);
+        const parts = [`+${gained}`];
+        if (luckyCount) parts.push(`행운 보너스 +${Math.round(bonus * mult)}`);
+        if (combo > 1) parts.push(`${combo}연쇄!`);
+        toast2(parts.join(" · "));
+        cells.forEach((i) => grid[Math.floor(i / N)][i % N].el.classList.add("pop"));
+        await wait(200);
+        cells.forEach((i) => {
+          const r = Math.floor(i / N), c = i % N;
+          grid[r][c].el.remove();
+          grid[r][c] = null;
+        });
+        for (let c = 0; c < N; c++) {
+          let write = N - 1;
+          for (let r = N - 1; r >= 0; r--) {
+            if (grid[r][c]) {
+              if (write !== r) {
+                grid[write][c] = grid[r][c];
+                grid[r][c] = null;
+                place(grid[write][c], write, c);
+              }
+              write--;
+            }
+          }
+          const missing = write + 1;
+          for (let r = write; r >= 0; r--) {
+            grid[r][c] = makeTile(randType(), r, c, r - missing);
+          }
+        }
+        board.getBoundingClientRect();
+        await new Promise(requestAnimationFrame);
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) place(grid[r][c], r, c);
+        await wait(260);
+        combo++;
+      }
+      if (!findMove()) {
+        toast2("맞출 블록이 없어 책상을 정리할게요");
+        await wait(700);
+        shuffle();
+      }
+    }
+    function shuffle() {
+      let tries = 0;
+      do {
+        const flat = grid.flat();
+        for (let i = flat.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [flat[i], flat[j]] = [flat[j], flat[i]];
+        }
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) grid[r][c] = flat[r * N + c];
+        tries++;
+      } while ((findMatches().cells.size || !findMove()) && tries < 200);
+      if (tries >= 200) {
+        build();
+        return;
+      }
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) place(grid[r][c], r, c);
+    }
+    async function swap(a, b) {
+      if (busy || timeUp || ended) return;
+      if (!started) {
+        started = true;
+        startTicker();
+      }
+      busy = true;
+      clearSel();
+      clearHint();
+      const [r1, c1] = a, [r2, c2] = b;
+      [grid[r1][c1], grid[r2][c2]] = [grid[r2][c2], grid[r1][c1]];
+      place(grid[r1][c1], r1, c1);
+      place(grid[r2][c2], r2, c2);
+      await wait(200);
+      if (!findMatches().cells.size) {
+        [grid[r1][c1], grid[r2][c2]] = [grid[r2][c2], grid[r1][c1]];
+        place(grid[r1][c1], r1, c1);
+        place(grid[r2][c2], r2, c2);
+        board.classList.add("shake");
+        await wait(300);
+        board.classList.remove("shake");
+      } else {
+        await resolve();
+      }
+      busy = false;
+      if (timeUp) finish();
+    }
+    function clearSel() {
+      if (selected) grid[selected[0]][selected[1]]?.el.classList.remove("sel");
+      selected = null;
+    }
+    function clearHint() {
+      clearTimeout(hintTimer);
+      board.querySelectorAll(".hint").forEach((e) => e.classList.remove("hint"));
+    }
+    let start = null;
+    const cellFrom = (e) => {
+      const rect = board.getBoundingClientRect();
+      const c = Math.floor((e.clientX - rect.left) / rect.width * N);
+      const r = Math.floor((e.clientY - rect.top) / rect.height * N);
+      return r >= 0 && r < N && c >= 0 && c < N ? [r, c] : null;
+    };
+    board.addEventListener("pointerdown", (e) => {
+      if (busy || timeUp || ended) return;
+      const cell = cellFrom(e);
+      if (!cell) return;
+      start = { cell, x: e.clientX, y: e.clientY, moved: false };
+      board.setPointerCapture?.(e.pointerId);
+    });
+    board.addEventListener("pointermove", (e) => {
+      if (!start || start.moved || busy) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      const th = board.getBoundingClientRect().width / N * 0.35;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < th) return;
+      start.moved = true;
+      const [r, c] = start.cell;
+      const t = Math.abs(dx) > Math.abs(dy) ? [r, c + Math.sign(dx)] : [r + Math.sign(dy), c];
+      if (t[0] >= 0 && t[0] < N && t[1] >= 0 && t[1] < N) swap(start.cell, t);
+    });
+    board.addEventListener("pointerup", () => {
+      if (!start || busy) {
+        start = null;
+        return;
+      }
+      if (!start.moved) {
+        const [r, c] = start.cell;
+        if (selected && Math.abs(selected[0] - r) + Math.abs(selected[1] - c) === 1) {
+          swap(selected, [r, c]);
+        } else if (selected && selected[0] === r && selected[1] === c) {
+          clearSel();
+        } else {
+          clearSel();
+          selected = [r, c];
+          grid[r][c].el.classList.add("sel");
+        }
+      }
+      start = null;
+    });
+    board.addEventListener("pointercancel", () => {
+      start = null;
+    });
+    build();
+    onChange(state);
+    onTime?.(remaining, { started, paused });
+    return {
+      destroy() {
+        stopTicker();
+      },
+      pause() {
+        if (!started || paused || ended || timeUp) return;
+        tick();
+        stopTicker();
+        paused = true;
+      },
+      resume() {
+        if (!paused) return;
+        paused = false;
+        startTicker();
+      },
+      hint() {
+        if (busy || ended || timeUp) return;
+        clearHint();
+        const m = findMove();
+        if (!m) return;
+        for (const [r, c] of m) grid[r][c].el.classList.add("hint");
+        hintTimer = setTimeout(clearHint, 1600);
+      },
+      restart() {
+        if (busy) return;
+        stopTicker();
+        remaining = ROUND_MS;
+        started = paused = timeUp = ended = false;
+        state = { ...state, score: 0, lucky: 0 };
+        onChange(state);
+        onTime?.(remaining, { started, paused });
+        clearSel();
+        clearHint();
+        build();
+      }
+    };
+  }
+
+  // js/app.js
+  var $ = (id) => document.getElementById(id);
+  var KEY = { profile: "luckydesk.profile", talisman: "luckydesk.talisman", match: "luckydesk.match3" };
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  var store = {
+    mem: {},
+    get(k) {
+      try {
+        const v = localStorage.getItem(k);
+        if (v !== null) return JSON.parse(v);
+      } catch {
+      }
+      return this.mem[k] ? JSON.parse(this.mem[k]) : null;
+    },
+    set(k, v) {
+      const j = JSON.stringify(v);
+      this.mem[k] = j;
+      try {
+        localStorage.setItem(k, j);
+      } catch {
+      }
+    },
+    del(k) {
+      delete this.mem[k];
+      try {
+        localStorage.removeItem(k);
+      } catch {
+      }
+    }
+  };
+  var profile = store.get(KEY.profile);
+  var saju = null;
+  var fortune = null;
+  var fortuneTomorrow = null;
+  var tomorrowParts = null;
+  var dayView = 0;
+  var todayKey = "";
+  var scratch = null;
+  var match = null;
+  function todayParts() {
+    const t = /* @__PURE__ */ new Date();
+    return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate(), w: t.getDay() };
+  }
+  var dateKey = (p) => `${p.y}-${p.m}-${p.d}`;
+  var seedKey = () => profile ? String(hashStr(`${profile.birth}|${profile.time || ""}`)) : "";
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+  var VIEWS = ["setup", "today", "talisman", "match", "me"];
+  function show(name) {
+    if (!profile) name = "setup";
+    if (!VIEWS.includes(name)) name = "today";
+    if (name !== "match") match?.pause();
+    for (const v of VIEWS) $(`view-${v}`).hidden = v !== name;
+    $("tabbar").hidden = !profile;
+    document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("on", a.dataset.tab === name));
+    if (name === "today") renderToday();
+    if (name === "talisman") renderTalisman();
+    if (name === "match") renderMatch();
+    if (name === "me") renderMe();
+    if (name === "setup") fillSetup();
+    window.scrollTo(0, 0);
+  }
+  var current = "today";
+  var go = (name) => {
+    current = name;
+    show(name);
+  };
+  var route = () => show(current);
+  document.querySelectorAll(".tabbar a").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    go(a.dataset.tab);
+  }));
+  function prepare() {
+    const t = todayParts();
+    $("topDate").textContent = `${t.m}월 ${t.d}일 (${WEEK[t.w]})`;
+    if (!profile) return;
+    const [y, m, d] = profile.birth.split("-").map(Number);
+    let hh = null, mm = null;
+    if (profile.time) [hh, mm] = profile.time.split(":").map(Number);
+    saju = computeSaju({ y, m, d, hh, mm });
+    fortune = dailyFortune(saju, t, seedKey());
+    const [ty, tm, td] = addDays(t.y, t.m, t.d, 1);
+    tomorrowParts = { y: ty, m: tm, d: td, w: (t.w + 1) % 7 };
+    fortuneTomorrow = dailyFortune(saju, tomorrowParts, seedKey());
+    if (dateKey(t) !== todayKey) dayView = 0;
+    todayKey = dateKey(t);
+  }
+  function fillSetup() {
+    const f = $("setupForm");
+    if (profile) {
+      f.nick.value = profile.nick || "";
+      f.birth.value = profile.birth;
+      f.time.value = profile.time || "";
+      f.noTime.checked = !profile.time;
+    }
+    f.time.disabled = f.noTime.checked;
+  }
+  $("setupForm").noTime.addEventListener("change", (e) => {
+    $("setupForm").time.disabled = e.target.checked;
+  });
+  $("setupForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const birth = f.birth.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(birth)) {
+      toast("생년월일을 입력해 주세요");
+      return;
+    }
+    const time = f.noTime.checked ? "" : f.time.value;
+    if (!f.noTime.checked && !time) {
+      toast("태어난 시간을 입력하거나 “몰라요”를 체크해 주세요");
+      return;
+    }
+    profile = { nick: f.nick.value.trim(), birth, time };
+    store.set(KEY.profile, profile);
+    match?.destroy();
+    match = null;
+    prepare();
+    go("today");
+    route();
+  });
+  function luckyIconFor(el) {
+    const map = ["pencil", "eraser", "sticky", "clip", "pen"];
+    return ICONS[map[el]];
+  }
+  var dw = (str) => dayView ? str.replace(/오늘/g, "내일") : str;
+  function renderDaySwitch() {
+    $("daySwitch").hidden = false;
+    const t = todayParts();
+    [[fortune, t, "오늘"], [fortuneTomorrow, tomorrowParts, "내일"]].forEach(([f, p, word], i) => {
+      const btn = $(`dayBtn${i}`);
+      btn.innerHTML = `<small>${word} ${p.m}/${p.d} (${WEEK[p.w]})</small><b>${f.today.name}(${f.today.hanja})일</b>`;
+      btn.setAttribute("aria-selected", String(dayView === i));
+    });
+  }
+  document.querySelectorAll(".day-switch button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const v = Number(btn.dataset.day);
+      if (v === dayView) return;
+      dayView = v;
+      renderToday();
+    });
+  });
+  function renderToday() {
+    renderDaySwitch();
+    const f = dayView ? fortuneTomorrow : fortune;
+    document.querySelectorAll("#view-today .dayword").forEach((e) => {
+      e.textContent = dayView ? "내일" : "오늘";
+    });
+    const name = profile.nick ? `${profile.nick}님` : "오늘도 출근한 당신";
+    $("greet").textContent = dayView ? `${profile.nick ? name + ", " : ""}내일 하루를 미리 살펴볼게요` : `${name}, 좋은 아침이에요`;
+    $("scoreTitle").textContent = `${dayView ? "내일" : "오늘"}은 ${f.score}점인 날`;
+    $("scoreBand").textContent = `${f.band} · ${f.gist}`;
+    const num = $("scoreNum");
+    const target = f.score;
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 900);
+      num.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    const C = 2 * Math.PI * 52;
+    $("gaugeFg").style.strokeDashoffset = C;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $("gaugeFg").style.strokeDashoffset = C * (1 - target / 100);
+    }));
+    const chips = [
+      `<span class="chip">${dayView ? "내일" : "오늘"} 일진 <b>${f.today.hanja}</b> ${f.today.name}일</span>`,
+      `<span class="chip">${f.stemGod.name} <b>${f.godHanja}</b></span>`
+    ];
+    for (const r of f.relations) chips.push(`<span class="chip ${r.good ? "good" : "bad"}">${r.tag}</span>`);
+    $("iljin").innerHTML = chips.join("");
+    $("headline").textContent = dw(f.headline);
+    $("summary").textContent = dw(f.summary);
+    $("relations").innerHTML = f.relations.map((r) => `<li class="${r.good ? "good" : "bad"}"><span class="tag">${r.tag}</span>${dw(r.text)}</li>`).join("") || dw("<li>오늘은 내 일지와 크게 부딪히거나 묶이는 관계가 없어, 흐름이 담백한 편이에요.</li>");
+    $("strengthLine").textContent = `${dw(f.strengthLine)} (내 일간: ${STEMS[saju.day.stem]}${f.elementName}, ${f.strength.label})`;
+    $("subs").innerHTML = f.subs.map((s) => `<div class="sub"><span>${s.label}</span><div class="bar"><i style="width:0" data-w="${s.value}"></i></div><b>${s.value}</b></div>`).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll("#subs .bar i").forEach((i) => {
+        i.style.width = `${i.dataset.w}%`;
+      });
+    }));
+    const L = f.lucky;
+    const elName = `${ELEMENTS[L.element]}(${ELEMENTS_HANJA[L.element]})`;
+    $("lucky").innerHTML = `
+    <div class="luck"><span class="swatch" style="background:${L.color.hex}"></span><small>행운의 색</small><b>${L.color.name}</b></div>
+    <div class="luck"><span class="ico">${luckyIconFor(L.element)(L.color.hex)}</span><small>행운의 문구류</small><b>${L.stationery}</b></div>
+    <div class="luck"><span class="ico">${ICONS.pin(L.color.hex)}</span><small>행운의 액세서리</small><b>${L.accessory}</b></div>
+    <div class="luck"><span class="swatch" style="background:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--seal)">${L.number}</span><small>행운의 숫자</small><b>${L.number} <span class="muted small">· ${elName} 기운</span></b></div>`;
+    const tips = [...f.details.tips];
+    if (f.relations.some((r) => r.tag === "충")) tips.unshift("충이 든 날엔 구두로 한 약속도 메신저로 한 번 더 남겨 두세요.");
+    if (f.relations.some((r) => r.tag === "육합" || r.tag === "천간합")) tips.unshift("합이 든 날이라 부탁이나 협조 요청이 잘 통해요.");
+    tips.push(`행운의 색 ${L.color.name}: 펜, 메모지, 머그잔처럼 손 닿는 곳에 두면 충분해요.`);
+    $("tips").innerHTML = tips.slice(0, 4).map((t) => `<li>${dw(t)}</li>`).join("");
+  }
+  $("shareBtn").addEventListener("click", async () => {
+    const url = "https://luckdesk-kr.github.io/lucky-desk/";
+    const data = { title: "럭키데스크 사주책상", text: "출근길 1분, 오늘의 운세 점수 확인해 봐요!", url };
+    try {
+      if (navigator.share) {
+        await navigator.share(data);
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      toast("링크를 복사했어요. 메신저에 붙여 넣어 주세요");
+    } catch (err) {
+      if (err?.name !== "AbortError") toast(url);
+    }
+  });
+  function renderTalisman() {
+    const t = todayParts();
+    let st = store.get(KEY.talisman);
+    if (!st || st.date !== dateKey(t)) st = { date: dateKey(t), extra: 0, revealed: false };
+    store.set(KEY.talisman, st);
+    $("talismanLine").textContent = talismanLine(seedKey(), t, st.extra);
+    if (!scratch) {
+      scratch = createScratch($("talismanCanvas"), {
+        onReveal() {
+          const s = store.get(KEY.talisman);
+          s.revealed = true;
+          store.set(KEY.talisman, s);
+          $("talismanAgain").hidden = false;
+        }
+      });
+    }
+    requestAnimationFrame(() => {
+      scratch.reset();
+      if (st.revealed) scratch.showRevealed();
+      $("talismanAgain").hidden = !st.revealed;
+    });
+  }
+  $("talismanAgain").addEventListener("click", () => {
+    const st = store.get(KEY.talisman);
+    st.extra += 1;
+    st.revealed = false;
+    store.set(KEY.talisman, st);
+    $("talismanAgain").hidden = true;
+    $("talismanLine").textContent = talismanLine(seedKey(), todayParts(), st.extra);
+    scratch.reset();
+  });
+  function blockTypes() {
+    const L = fortune.lucky;
+    const keys = ["pencil", "eraser", "sticky", "clip", "pen"];
+    const types = keys.map((key, el) => {
+      const color = el === L.element ? L.color.hex : LUCK[el].colors[0].hex;
+      const colorName = el === L.element ? L.color.name : LUCK[el].colors[0].name;
+      return { key, color, label: `${colorName} ${NAMES[key]}` };
+    });
+    types.push({ key: "pin", color: "#8e6bbf", label: `보라 ${NAMES.pin}` });
+    return types;
+  }
+  function renderMatch() {
+    const L = fortune.lucky;
+    const types = blockTypes();
+    const lucky = types[L.element];
+    $("m3Guide").innerHTML = `행운 블록 <b>${lucky.label}</b> · 블록당 +15`;
+    if (match && match.day === todayKey) {
+      match.resume();
+      return;
+    }
+    $("boardResult").hidden = true;
+    match?.destroy();
+    const toastEl = $("boardToast");
+    match = createMatch3($("board"), {
+      types,
+      luckyIndex: L.element,
+      storage: {
+        load() {
+          return { best: store.get(KEY.match)?.best || 0 };
+        },
+        save(s) {
+          store.set(KEY.match, s);
+        }
+      },
+      onChange(s) {
+        $("m3Score").textContent = s.score.toLocaleString();
+        $("m3Best").textContent = s.best.toLocaleString();
+        $("m3Lucky").textContent = s.lucky;
+      },
+      onTime(ms) {
+        const sec = Math.ceil(ms / 1e3);
+        $("m3Time").textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+        $("m3Time").parentElement.classList.toggle("warn", sec <= 10 && sec > 0);
+      },
+      onEnd(r) {
+        $("resScore").textContent = r.score.toLocaleString();
+        $("resDetail").innerHTML = r.newBest ? `행운 블록 ${r.lucky}개 · <b>최고 기록 경신!</b>` : `행운 블록 ${r.lucky}개 · 최고 ${r.best.toLocaleString()}점`;
+        $("boardResult").hidden = false;
+        navigator.vibrate?.(60);
+      },
+      toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastEl.t);
+        toastEl.t = setTimeout(() => toastEl.classList.remove("show"), 900);
+      }
+    });
+    match.day = todayKey;
+  }
+  $("m3Hint").addEventListener("click", () => match?.hint());
+  var newRound = () => {
+    $("boardResult").hidden = true;
+    match?.restart();
+  };
+  $("m3New").addEventListener("click", newRound);
+  $("resAgain").addEventListener("click", newRound);
+  function renderMe() {
+    const me = saju.day.stem;
+    $("meTitle").textContent = profile.nick ? `${profile.nick}님의 사주 원국` : "내 사주 원국";
+    const cols = [["시주", saju.hour], ["일주", saju.day], ["월주", saju.month], ["년주", saju.year]];
+    $("pillars").innerHTML = cols.map(([label, p]) => {
+      if (!p) return `<div class="pillar empty"><small>${label}</small><span class="hz"><em>시간 모름</em>?</span><span class="hz">?</span></div>`;
+      const isMe = p === saju.day;
+      const sg = isMe ? "일간(나)" : tenGod(me, p.stem).name;
+      const bg = tenGod(me, BRANCH_MAIN_STEM[p.branch]).name;
+      return `<div class="pillar ${isMe ? "me" : ""}"><small>${label}</small>
+      <span class="hz el-${stemElement(p.stem)}"><em>${sg}</em>${STEMS_HANJA[p.stem]}</span>
+      <span class="hz el-${BRANCH_ELEMENT[p.branch]}">${BRANCHES_HANJA[p.branch]}<em>${bg}</em></span>
+      <small>${STEMS[p.stem]}${BRANCHES[p.branch]}</small></div>`;
+    }).join("");
+    const t = profile.time ? `${profile.time} 출생` : "시간 모름";
+    $("meBirth").textContent = `양력 ${profile.birth.replace(/-/g, ".")} ${t} · ${ZODIAC[saju.year.branch]}띠 (${saju.year.year}년 ${saju.year.name}년 기준)`;
+    const counts = elementCounts(saju);
+    const total = counts.reduce((a, b) => a + b, 0);
+    $("elements").innerHTML = counts.map((n, i) => `<div class="sub"><span class="el-${i}">${ELEMENTS[i]}(${ELEMENTS_HANJA[i]})</span><div class="bar"><i style="width:${n / total * 100}%;background:currentColor" class="el-${i}"></i></div><b>${n}</b></div>`).join("");
+    const s = strengthOf(saju);
+    const dm = `${STEMS[me]}${ELEMENTS[stemElement(me)]}(${STEMS_HANJA[me]}${ELEMENTS_HANJA[stemElement(me)]})`;
+    $("meStrength").textContent = `일간은 ${dm}${josa(ELEMENTS[stemElement(me)], "이에요").slice(1)}. 나를 돕는 기운의 비중이 ${Math.round(s.ratio * 100)}%로 ${s.label}에 가까워요.`;
+  }
+  $("editBtn").addEventListener("click", () => {
+    go("setup");
+  });
+  $("resetBtn").addEventListener("click", () => {
+    const b = $("resetBtn");
+    if (!b.dataset.sure) {
+      b.dataset.sure = "1";
+      b.textContent = "정말 지울까요? 한 번 더";
+      setTimeout(() => {
+        delete b.dataset.sure;
+        b.textContent = "모두 지우기";
+      }, 3e3);
+      return;
+    }
+    delete b.dataset.sure;
+    b.textContent = "모두 지우기";
+    Object.values(KEY).forEach((k) => store.del(k));
+    profile = null;
+    match?.destroy();
+    match = null;
+    current = "today";
+    prepare();
+    route();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") {
+      match?.pause();
+      return;
+    }
+    if (!profile) return;
+    if (!$("view-match").hidden) match?.resume();
+    if (dateKey(todayParts()) !== todayKey) {
+      prepare();
+      route();
+    }
+  });
+  prepare();
+  route();
+})();
+
+  </script>
+</body>
+</html>
